@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab 6</title>
+</head>
+<body>
+
+<h2>Lab 6</h2>
+
+<label>ner:</label>
+<input type="text" id="nameInput"><br><br>
+
+<label>nas:</label>
+<input type="number" id="ageInput"><br><br>
+
+<button onclick="saveData()">Save</button>
+<button onclick="getData()">Get</button>
+<button onclick="clearData()">Clear</button>
+
+<script>
+    
+    function saveData() {
+        let ner = document.getElementById("nameInput").value;
+        let nas = document.getElementById("ageInput").value;
+
+        localStorage.setItem("name", ner);
+        localStorage.setItem("age", nas);
+
+        console.log("Data Saved!");
+        console.log("Name:", ner);
+        console.log("Age:", nas);
+    }
+
+    
+    function getData() {
+        let ner = localStorage.getItem("ner");
+        let nas = localStorage.getItem("nas");
+
+        console.log("Data Retrieved!");
+        console.log("Name:", ner);
+        console.log("Age:", nas);
+    }
+
+    
+    function clearData() {
+        localStorage.clear();
+        console.log("LocalStorage Cleared!");
+    }
+</script>
+
+</body>
+</html>
